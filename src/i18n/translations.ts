@@ -6759,14 +6759,14 @@ export const translations = {
     cs: 'Aktuální práh',
     fi: 'Nykyinen kynnys',
   },
-  FocusOrPinAColorToHearItsContrastMatches: {
-    en: 'Focus or pin a color to hear its contrast matches.',
-    es: 'Enfoque o fije un color para escuchar sus coincidencias de contraste.',
-    fr: 'Placez le focus sur une couleur ou épinglez-la pour entendre ses correspondances de contraste.',
-    de: 'Fokussieren oder fixieren Sie eine Farbe, um ihre Kontrasttreffer zu hören.',
-    pt: 'Foque ou fixe uma cor para ouvir suas correspondências de contraste.',
+  FocusOrPinAColorToRevealItsContrastMatches: {
+    en: 'Focus or pin a color to reveal its contrast matches.',
+    es: 'Enfoque o fije un color para ver sus coincidencias de contraste.',
+    fr: 'Placez le focus sur une couleur ou épinglez-la pour voir ses correspondances de contraste.',
+    de: 'Fokussieren oder fixieren Sie eine Farbe, um ihre Kontrasttreffer zu sehen.',
+    pt: 'Foque ou fixe uma cor para ver suas correspondências de contraste.',
     cs: 'Zaměřte nebo připněte barvu, abyste slyšeli její kontrastní shody.',
-    fi: 'Kohdista väriin tai kiinnitä se kuullaksesi sen kontrastiosumat.',
+    fi: 'Kohdista väriin tai kiinnitä se nähdäksesi sen kontrastiosumat.',
   },
   NoVisibleMatchesAtTheCurrentThreshold: {
     en: 'No visible matches at the current threshold',

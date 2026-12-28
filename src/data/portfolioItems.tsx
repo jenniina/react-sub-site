@@ -124,7 +124,7 @@ export const portfolioItems: PortfolioItemDef[] = [
   {
     id: 'memory',
     url: '/portfolio/memory',
-    icon: { kind: 'memory', size: 50 },
+    icon: { kind: 'memory', size: 70 },
     title: { kind: 't', key: 'MemoryGame' },
     navLabel: { kind: 't', key: 'MemoryGame' },
     description: (t) => t('MemoryGameIntro'),
