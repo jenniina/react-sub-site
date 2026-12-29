@@ -477,7 +477,7 @@ export default function ContrastConstellation({
 
   const liveRegionMessage = useMemo(() => {
     if (!activeNode) {
-      return `${t('ColorConstellation')}. ${nodes.length} ${t('DraggableColors')}. ${t('CurrentThreshold')} ${threshold} to 1. ${t('FocusOrPinAColorToHearItsContrastMatches')}`
+      return `${t('ColorConstellation')}. ${nodes.length} ${t('DraggableColors')}. ${t('CurrentThreshold')} ${threshold} to 1. ${t('FocusOrPinAColorToRevealItsContrastMatches')}`
     }
 
     if (activePartnerSummaries.length === 0) {
