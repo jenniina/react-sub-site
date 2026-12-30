@@ -2576,7 +2576,7 @@ const ItemComponent = forwardRef<
                 width: '100%',
                 height: '100%',
                 borderRadius,
-                opacity: `0.${item.size > 7 ? 7 : Math.ceil(item.size)}`,
+                opacity: '0.8',
               }
 
               return (
