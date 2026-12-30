@@ -174,7 +174,7 @@ const WordCloud: FC<WordCloudProps> = ({
         height: number
       }[]
     ) => {
-      return existingPositions.some(pos => {
+      return existingPositions.some((pos) => {
         return (
           x < pos.x + pos.width &&
           x + width > pos.x &&
@@ -202,12 +202,12 @@ const WordCloud: FC<WordCloudProps> = ({
             () => {
               void dispatch(notify(t('CopiedToClipboard'), false, 3))
             },
-            error => {
+            (error) => {
               void dispatch(notify(`${t('FailedToCopy')}`, true, 3))
               console.error('Failed to copy:', error)
             }
           )
-          .catch(error => {
+          .catch((error) => {
             console.error('Failed to copy:', error)
             void dispatch(notify(`${t('FailedToCopy')}`, true, 3))
           })
@@ -281,7 +281,7 @@ const WordCloud: FC<WordCloudProps> = ({
             fontSize={fontSize}
             fontFamily="Arial, sans-serif"
             fill={`hsl(${(index * 110) % 360}, 100%, ${
-              lightMode ? '20' : '70'
+              lightMode ? '30' : '70'
             }%)`}
             className={styles.word}
             style={{ cursor: 'pointer' }}
@@ -289,7 +289,7 @@ const WordCloud: FC<WordCloudProps> = ({
               handleWordClick(word.text)
             }}
             tabIndex={0}
-            onKeyDown={e => {
+            onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 handleWordClick(word.text)
               }
@@ -349,13 +349,13 @@ const WordCloud: FC<WordCloudProps> = ({
                   fontSize={fontSize}
                   fontFamily="Arial, sans-serif"
                   fill={`hsl(${(index * 110) % 360}, 100%, ${
-                    lightMode ? '20' : '70'
+                    lightMode ? '30' : '70'
                   }%)`}
                   style={{ cursor: 'pointer' }}
                   className={styles.word}
                   onClick={() => handleWordClick(word.text)}
                   tabIndex={0}
-                  onKeyDown={e => {
+                  onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       handleWordClick(word.text)
                     }
