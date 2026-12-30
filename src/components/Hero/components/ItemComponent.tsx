@@ -1367,7 +1367,7 @@ const ItemComponent = forwardRef<
                 ? {
                     WebkitFilter: 'url(#svgfilterHero)',
                     filter: 'url(#svgfilterHero)',
-                    opacity: 0.7,
+                    opacity: 0.8,
                   }
                 : { WebkitFilter: 'none', filter: 'none' }
 
@@ -1423,7 +1423,7 @@ const ItemComponent = forwardRef<
                 maxHeight: `150px`,
                 borderRadius: '3px',
                 opacity: `${
-                  item.size > 6 ? `0.7` : `0.${Math.ceil(item.size + 2)}`
+                  item.size > 6 ? `0.8` : `0.${Math.ceil(item.size + 2)}`
                 }`,
               }
 
@@ -1535,7 +1535,7 @@ const ItemComponent = forwardRef<
                 maxWidth: `150px`,
                 maxHeight: `150px`,
                 opacity: `${
-                  item.size > 6 ? `0.7` : `0.${Math.ceil(item.size + 2)}`
+                  item.size > 6 ? `0.8` : `0.${Math.ceil(item.size + 2)}`
                 }`,
               }
 
@@ -1631,7 +1631,7 @@ const ItemComponent = forwardRef<
                 ['--highest-allowed' as string]: `calc(${composerStaffAnchorYPx}px - ${noteHead})`,
                 ['--lowest-allowed' as string]: `calc(${composerStaffAnchorYPx}px + ${(composerNoteSteps - 1) * composerStaffHalfStepPx}px)`,
                 transitionDuration: '600ms',
-                opacity: `0.7`,
+                opacity: `0.8`,
               }
               const inner: CSSProperties = {
                 color: `${item.color}`,
@@ -2216,7 +2216,7 @@ const ItemComponent = forwardRef<
                 minHeight: '44px',
                 minWidth: '44px',
                 borderRadius: '65% 65% 70% 60% / 60% 70% 60% 65%',
-                opacity: `0.${item.size > 7 ? 7 : Math.ceil(item.size)}`,
+                opacity: `0.${item.size > 7 ? 8 : Math.ceil(item.size)}`,
               }
 
               return (
@@ -2436,7 +2436,7 @@ const ItemComponent = forwardRef<
                 maxHeight: `200px`,
                 borderRadius: `${blobRadius[blobRadiusIndex]}`,
                 transform: 'rotate(' + item.rotation + 'deg)',
-                opacity: `0.7`,
+                opacity: `0.8`,
                 WebkitFilter: filter,
                 filter: filter,
                 touchAction: 'none',
@@ -2564,7 +2564,7 @@ const ItemComponent = forwardRef<
                 maxHeight: '150px',
                 maxWidth: '150px',
                 borderRadius,
-                opacity: `0.${item.size > 7 ? 7 : Math.ceil(item.size)}`,
+                opacity: `0.${item.size > 7 ? 8 : Math.ceil(item.size)}`,
               }
               const styleInner: CSSProperties = {
                 // Use a wide initial angle range so refresh differences are visible,
