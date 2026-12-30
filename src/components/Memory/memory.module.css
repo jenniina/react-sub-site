@@ -642,7 +642,7 @@ button.active::before {
   width: calc(100% + 1rem);
   height: calc(100% + 1rem);
   border-radius: 50%;
-  background: hsl(var(--hue-primary), var(--sat-fade), 30%);
+  background: hsl(var(--hue-primary), var(--sat-fade), 20%);
   border: 3px solid hsl(var(--hue-primary), var(--sat-fade), 15%);
   z-index: -1;
 }
@@ -653,7 +653,7 @@ button.active::before {
   height: calc(100% + 0.3em);
 }
 .light button.active::before {
-  background: hsl(var(--hue-primary), var(--sat-fade), 65%);
+  background: hsl(var(--hue-primary), var(--sat-fade), 85%);
   border-color: hsl(var(--hue-primary), var(--sat-fade), 75%);
 }
 .set-card-type button.active {
