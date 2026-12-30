@@ -13,7 +13,7 @@ type PortfolioNamedIcon = { kind: 'icon' } & ConcreteIconProps
 
 export type PortfolioIconSpec =
   | PortfolioNamedIcon
-  | { kind: 'memory'; size: string | number }
+  | { kind: 'memory'; size: number }
   | { kind: 'blob'; size: string | number }
 
 export interface PortfolioItemDef {
@@ -31,7 +31,7 @@ function renderNamedIcon(iconProps: ConcreteIconProps) {
 }
 
 export function renderPortfolioIcon(icon: PortfolioIconSpec) {
-  if (icon.kind === 'memory') return <MemorySVG size={String(icon.size)} />
+  if (icon.kind === 'memory') return <MemorySVG size={icon.size} />
   if (icon.kind === 'blob') return <BlobSVG size={String(icon.size)} />
   const { kind: _kind, ...iconProps } = icon
   return renderNamedIcon(iconProps)
