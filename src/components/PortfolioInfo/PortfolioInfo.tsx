@@ -1,16 +1,17 @@
 import styles from '../../pages/css/portfolio.module.css'
 import { Link } from 'react-router-dom'
-import Accordion from '../Accordion/Accordion'
-
 import { useLanguageContext } from '../../contexts/LanguageContext'
 import {
+  getPortfolioPreviewUrl,
   getPortfolioTitle,
   portfolioItems,
   renderPortfolioIcon,
 } from '../../data/portfolioItems'
+import { useModal } from '../../hooks/useModal'
 
 export default function Portfolio() {
   const { t } = useLanguageContext()
+  const { show } = useModal()
 
   return (
     <section className={`card ${styles.card}`}>
@@ -30,27 +31,55 @@ export default function Portfolio() {
 
           <p>{t('ReactSpecificAppsMadeWithViteAndTypescript')}</p>
         </div>
-        <ul className={`${styles.list}`}>
-          {portfolioItems.map((item) => (
-            <li
-              key={item.id}
-              className={
-                item.listClassName === 'multistep'
-                  ? styles.multistep
-                  : undefined
-              }
-            >
-              <Link to={item.url}>
-                {renderPortfolioIcon(item.icon)}
+        <ul className={`${styles.list} ${styles.showcase}`}>
+          {portfolioItems.map((item) => {
+            const previewUrl = getPortfolioPreviewUrl(item.preview)
+            const previewAlt = String(
+              item.alt?.(t) ?? getPortfolioTitle(item, t)
+            )
+
+            return (
+              <li
+                key={item.id}
+                className={
+                  item.listClassName === 'multistep'
+                    ? styles.multistep
+                    : undefined
+                }
+              >
                 <span>
-                  {item.id === 'composer'
-                    ? `${getPortfolioTitle(item, t)} (${t('Website')})`
-                    : getPortfolioTitle(item, t)}
+                  <Link to={item.url}>
+                    {renderPortfolioIcon(item.icon)}
+                    <span>
+                      {item.id === 'composer'
+                        ? `${getPortfolioTitle(item, t)} (${t('Website')})`
+                        : getPortfolioTitle(item, t)}
+                    </span>
+                  </Link>
+                  <p>{item.description(t)}</p>
                 </span>
-              </Link>
-              <p>{item.description(t)}</p>
-            </li>
-          ))}
+                {previewUrl && (
+                  <figure>
+                    <button
+                      type="button"
+                      className={styles.previewButton}
+                      aria-label={`${t('ClickToOpenLargeImage')}: ${previewAlt}`}
+                      onClick={() =>
+                        show({
+                          title: previewAlt,
+                          className: styles.previewModal,
+                          children: <img src={previewUrl} alt={previewAlt} />,
+                        })
+                      }
+                    >
+                      <img src={previewUrl} alt={previewAlt} loading="lazy" />
+                    </button>
+                    <figcaption>{previewAlt}</figcaption>
+                  </figure>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>

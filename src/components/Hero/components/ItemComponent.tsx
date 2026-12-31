@@ -169,6 +169,26 @@ const ItemComponent = forwardRef<
   ) => {
     const { t } = useLanguageContext()
     const ulRef = ref as RefObject<HTMLUListElement>
+    const [composerPanelHeight, setComposerPanelHeight] = useState(0)
+    const [composerListOffsetYPx, setComposerListOffsetYPx] = useState(0)
+
+    useEffect(() => {
+      const list = ulRef.current
+      const panel = list?.parentElement
+      if (!list || !panel || typeof ResizeObserver === 'undefined') return
+
+      const observer = new ResizeObserver(() => {
+        setComposerPanelHeight(panel.clientHeight)
+        setComposerListOffsetYPx(
+          windowObj
+            ? Number.parseFloat(windowObj.getComputedStyle(list).marginTop) || 0
+            : 0
+        )
+      })
+      observer.observe(panel)
+
+      return () => observer.disconnect()
+    }, [ulRef, windowObj])
 
     const [activeDescendant, setActiveDescendant] = useState<string | null>(
       null
@@ -378,19 +398,25 @@ const ItemComponent = forwardRef<
     const composerStaffFirstLineY = 3.9
     const composerStaffLineGap = 118.1
     const composerNoteSteps = 9
-    // Use the same numeric value everywhere (CSS + JS) to avoid disagreement
-    // when evaluating clamp()/calc() expressions.
-    const composerStaffMidYPx = Math.min(
-      1000,
-      Math.max(100, windowHeight * 0.44)
-    )
-    const composerStaffMidY = `${composerStaffMidYPx}px`
     const composerStaffScale = composerStaffWidth / composerStaffSvgWidth
+    const composerStaffHalfStepPx =
+      (composerStaffLineGap * composerStaffScale) / 2
+    const composerStaffLineSpanPx =
+      (composerNoteSteps - 1) * composerStaffHalfStepPx
+    const composerCanvasScale = windowWidth <= 650 ? 1 : 0.6
+    // Keep the staff centered in the interactive pane before its CSS scale.
+    const composerStaffMidYPx = composerPanelHeight
+      ? Math.max(
+          0,
+          (composerPanelHeight / 2 - composerListOffsetYPx) /
+            composerCanvasScale -
+            composerStaffLineSpanPx / 2
+        )
+      : Math.min(1000, Math.max(100, windowHeight * 0.44))
+    const composerStaffMidY = `${composerStaffMidYPx}px`
     const composerStaffAnchorYPx =
       composerStaffMidYPx + composerStaffFirstLineY * composerStaffScale
     // Keep these as concrete px values so JS/CSS parsing stays consistent.
-    const composerStaffHalfStepPx =
-      (composerStaffLineGap * composerStaffScale) / 2
     const composerStaffHalfStep = `${composerStaffHalfStepPx}px`
 
     const cloneDndDocuments = (state: Record<number, DndDocumentState>) => {
@@ -534,7 +560,10 @@ const ItemComponent = forwardRef<
         const width = root?.clientWidth ?? windowWidth
         const height = root?.clientHeight ?? Math.max(windowHeight * 0.8, 320)
         const minLeft = 12
-        const minTop = Math.max(96, Math.round(height * 0.16))
+        const minTop =
+          windowWidth <= 650
+            ? Math.max(40, Math.round(height * 0.1))
+            : Math.max(96, Math.round(height * 0.16))
         const maxLeft = Math.max(
           minLeft,
           width -
@@ -567,6 +596,12 @@ const ItemComponent = forwardRef<
         windowWidth,
       ]
     )
+
+    const getDndCanvasScale = () => {
+      const root = ulRef.current
+      if (!root || root.offsetWidth === 0) return 1
+      return root.getBoundingClientRect().width / root.offsetWidth
+    }
 
     const getRelativeValue = (value: number, min: number, max: number) => {
       if (max <= min) return 0
@@ -824,6 +859,7 @@ const ItemComponent = forwardRef<
     ): Record<number, DndDocumentState> => {
       const containerEl = ulRef?.current
       if (!containerEl) return state
+      const canvasScale = getDndCanvasScale()
       const containerRect = containerEl.getBoundingClientRect()
       let changed = false
       const next: Record<number, DndDocumentState> = {}
@@ -842,8 +878,8 @@ const ItemComponent = forwardRef<
           continue
         }
         const elRect = el.getBoundingClientRect()
-        const actualLeft = elRect.left - containerRect.left
-        const actualTop = elRect.top - containerRect.top
+        const actualLeft = (elRect.left - containerRect.left) / canvasScale
+        const actualTop = (elRect.top - containerRect.top) / canvasScale
         const movementOffset = movementOffsets[id] ?? { dx: 0, dy: 0 }
         // Solo DND docs render with movementOffsets applied via top/left.
         // Convert measured visual position back to base DND coordinates.
@@ -909,10 +945,11 @@ const ItemComponent = forwardRef<
       let resolvedAnchorLeft = anchor.left
       let resolvedAnchorTop = anchor.top
       if (memberIds.length === 1 && ulRef?.current) {
+        const canvasScale = getDndCanvasScale()
         const containerRect = ulRef.current.getBoundingClientRect()
         const elRect = e.currentTarget.getBoundingClientRect()
-        resolvedAnchorLeft = elRect.left - containerRect.left
-        resolvedAnchorTop = elRect.top - containerRect.top
+        resolvedAnchorLeft = (elRect.left - containerRect.left) / canvasScale
+        resolvedAnchorTop = (elRect.top - containerRect.top) / canvasScale
       }
 
       dndDragRef.current = {
@@ -954,10 +991,13 @@ const ItemComponent = forwardRef<
     const moveDndDrag = (e: ReactPointerEvent<HTMLLIElement>) => {
       const dragState = dndDragRef.current
       if (!dragState || dragState.pointerId !== e.pointerId) return
+      const canvasScale = getDndCanvasScale()
 
       const nextAnchor = clampDndStackAnchor(
-        dragState.anchorLeft + (e.clientX - dragState.startPointerX),
-        dragState.anchorTop + (e.clientY - dragState.startPointerY),
+        dragState.anchorLeft +
+          (e.clientX - dragState.startPointerX) / canvasScale,
+        dragState.anchorTop +
+          (e.clientY - dragState.startPointerY) / canvasScale,
         dragState.memberIds.length
       )
 
@@ -1285,13 +1325,7 @@ const ItemComponent = forwardRef<
               Math.max(12, rawLeft),
               Math.max(12, width - dndDocumentWidth - 12)
             ),
-            top: Math.min(
-              Math.max(Math.max(96, Math.round(height * 0.16)), rawTop),
-              Math.max(
-                Math.max(96, Math.round(height * 0.16)),
-                height - dndDocumentHeight - 12
-              )
-            ),
+            top: Math.min(Math.max(minTop, rawTop), maxTop),
           }
 
           nextDocuments[item.i] = {
@@ -1393,7 +1427,7 @@ const ItemComponent = forwardRef<
 
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(100px, calc(-5vh + calc(1.3vh * ${item.e} * ${
+                top: `clamp(0px, calc(-5vh + calc(${windowWidth < 650 ? `calc(${item.size} / 10 * 0.55vh)` : '1.3vh'} * ${item.e} * ${
                   item.e / 1.5
                 })), calc(80vh - 50px - ${item.size / dividedBy}vh))`,
                 left: `clamp(1vw, calc(-10% + calc(${item.i} * 1.4vw * ${item.e})), calc(95vw - ${item.size}vw))`,
@@ -1500,11 +1534,11 @@ const ItemComponent = forwardRef<
                 </li>
               )
             } else if (location == LOCATION.MEDIA) {
-              const dividedBy = 2
+              const dividedBy = 1.5
 
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(100px, calc(-5vh + calc(1.3vh * ${item.e} * ${
+                top: `clamp(0px, calc(-5vh + calc(${windowWidth < 650 ? `calc(${item.size} / 10 * 0.55vh)` : '1.2vh'} * ${item.e} * ${
                   item.e / 1.5
                 })), calc(80vh - 50px - ${item.size / dividedBy}vh))`,
                 left: `clamp(1vw, calc(-10% + calc(${item.i} * 1.4vw * ${item.e})), calc(95vw - ${item.size}vw))`,
@@ -1532,8 +1566,8 @@ const ItemComponent = forwardRef<
                 height: '100%',
                 minWidth: `44px`,
                 minHeight: `44px`,
-                maxWidth: `150px`,
-                maxHeight: `150px`,
+                maxWidth: `200px`,
+                maxHeight: `200px`,
                 opacity: `${
                   item.size > 6 ? `0.8` : `0.${Math.ceil(item.size + 2)}`
                 }`,
@@ -1743,7 +1777,7 @@ const ItemComponent = forwardRef<
 
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(100px, calc(-5vh + calc(1.3vh * ${item.e} * ${
+                top: `clamp(10px, calc(-5vh + calc(1.3vh * ${item.e} * ${
                   item.e / 1.5
                 })), calc(80vh - 50px - ${item.size / dividedBy}vh))`,
                 left: `clamp(1vw, calc(-10% + calc(${item.i} * 1.4vw * ${item.e})), calc(95vw - ${item.size}vw))`,
@@ -1916,7 +1950,7 @@ const ItemComponent = forwardRef<
 
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(100px, calc(-5vh + calc(1.1vh * ${item.e} * ${
+                top: `clamp(10px, calc(-5vh + calc(1.1vh * ${item.e} * ${
                   item.e / 1.5
                 })), calc(80vh - 50px - ${item.size / dividedBy}vh))`,
                 left: `clamp(1vw, calc(-10% + calc(${item.i} * 1.4vw * ${item.e})), calc(95vw - ${item.size}vw))`,
@@ -2065,10 +2099,14 @@ const ItemComponent = forwardRef<
                 </li>
               )
             } else if (location == LOCATION.JOKES) {
+              const mod = 0.9
+              const sizeMod = 0.7
+              const maxMugSize = 180
+              const minMugSize = 50
               const handleOnLeft = (item.i + Math.round(item.e)) % 2 === 0
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(150px, calc(-10vh + 1.2vh * ${item.e * 3} * ${
+                top: `clamp(0px, calc(-10vh + ${windowWidth < 650 ? `calc(${item.size} / 10 * 0.5vh)` : '1.2vh'} * ${item.e * 3} * ${
                   item.size / 6
                 }), calc(50vh - calc(var(--size, 200px) * 0.5vh)))`,
                 left: `clamp(1vw, calc(-5vh + ${item.i} * 1.4vw * ${item.e}), 96vw - ${item.size}vw)`,
@@ -2097,16 +2135,16 @@ const ItemComponent = forwardRef<
                   : 'hsla(0, 0%, 100%, 0.7)',
                 width:
                   windowWidth < windowHeight
-                    ? `calc(${item.size} * 0.7 * 0.6vh)`
-                    : `calc(${item.size} * 0.7 * 0.6vw)`,
+                    ? `calc(${item.size} * ${mod}vh * ${sizeMod})`
+                    : `calc(${item.size} * ${mod * 1.2}vw * ${sizeMod})`,
                 height:
                   windowWidth < windowHeight
-                    ? `calc(${item.size} * 0.6vh)`
-                    : `calc(${item.size} * 0.6vw)`,
-                maxHeight: '140px',
-                maxWidth: '98px',
-                minHeight: '50px',
-                minWidth: '35px',
+                    ? `calc(${item.size} * ${mod}vh)`
+                    : `calc(${item.size} * ${mod * 1.2}vw)`,
+                maxHeight: `${maxMugSize}px`,
+                maxWidth: `${maxMugSize * sizeMod}px`,
+                minHeight: `${minMugSize}px`,
+                minWidth: `${minMugSize * sizeMod}px`,
                 opacity: '0.8',
               }
 
@@ -2115,7 +2153,7 @@ const ItemComponent = forwardRef<
                 <li
                   key={getHeroItemKey(location, item.i, resetVersion)}
                   className={withInteractionClass(
-                    `${styles.item} ${styles.jokes} ${styles.mug} ${
+                    `${styles.item} ${styles.mug} ${
                       windowHeight < windowWidth ? styles.wide : styles.tall
                     }`,
                     item.i
@@ -2188,9 +2226,10 @@ const ItemComponent = forwardRef<
               location == LOCATION.QUIZ ||
               location == LOCATION.ABOUT
             ) {
+              const mod = 0.8
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(100px, calc(-20vh + 1.2vh * ${item.e * 3} * ${
+                top: `clamp(10px, calc(-20vh + ${windowWidth < 650 ? `calc(${item.size} / 10 * 0.6vh)` : '1.2vh'} * ${item.e * 3} * ${
                   item.size / 6
                 }), calc(80vh - 50px - calc(var(--size, 200px) * 0.8vh)))`,
                 left: `clamp(1vw, calc(-5vh + ${item.i} * 1.4vw * ${item.e}), 96vw - ${item.size}vw)`,
@@ -2205,12 +2244,12 @@ const ItemComponent = forwardRef<
                     : `calc(${item.size} * 0.005vw)`,
                 width:
                   windowWidth < windowHeight
-                    ? `calc(var(--size) * 1.1 * 0.6vh)`
-                    : `calc(var(--size) * 1.1 * 0.6vw)`,
+                    ? `calc(var(--size) * 1.1 * ${mod}vh)`
+                    : `calc(var(--size) * 1.1 * ${mod}vw)`,
                 height:
                   windowWidth < windowHeight
-                    ? `calc(var(--size) * 1.1 * 0.6vh)`
-                    : `calc(var(--size) * 1.1 * 0.6vw)`,
+                    ? `calc(var(--size) * 1.1 * ${mod}vh)`
+                    : `calc(var(--size) * 1.1 * ${mod}vw)`,
                 maxHeight: '220px',
                 maxWidth: '220px',
                 minHeight: '44px',
@@ -2400,12 +2439,12 @@ const ItemComponent = forwardRef<
                 (item.i + resetVersion) % blobRadius.length
               const style: CSSProperties = {
                 position: 'absolute',
-                top: `clamp(100px, calc(-20% + ${item.e} * 1.4vh * ${
+                top: `clamp(10px, calc(-30% + ${item.e} * ${windowWidth < 650 ? `calc(${item.size} / 10 * 0.5vh)` : '1.1vh'} * ${
                   item.size / 2
                 }), calc(80vh - 50px - calc(var(--size, 200px) * 0.8vh)))`,
-                left: `clamp(1vw, calc(-10% + ${
+                left: `clamp(10px, calc(-10% + ${
                   item.i * item.e
-                } * 1.2vw ), calc(100vw - 200px))`,
+                } * ${windowWidth < windowHeight ? '2.1vw' : '1.2vw'}), calc(100vw - ${windowWidth < 650 ? '40px' : '200px'}))`,
                 backgroundColor: `${item.color}`,
                 color: `${item.color}`, //for currentColor
                 ['--i' as string]: `${item.i}`,
@@ -2533,15 +2572,15 @@ const ItemComponent = forwardRef<
               location === LOCATION.FORM
             ) {
               // CONTACT  // FORM
-              const mod = 0.5
+              const mod = 0.8
               const borderRadius = '57% 68% 66% 59% / 63% 65% 61% 62%'
               const style: CSSProperties = {
                 ['--rotate' as string]: `${`${Math.round(getRandomMinMax(0, 100))}`}deg`,
                 position: 'absolute',
-                top: `clamp(100px, calc(-5vh + calc(1.5vh * ${item.e} * ${
+                top: `clamp(10px, calc(-10vh + calc(${windowWidth < 650 ? `calc(${item.size} / 10 * 0.6vh)` : '1.5vh'} * ${item.e} * ${
                   item.e / 1.9
                 })), calc(80vh - 50px - calc(var(--size, 120px) * ${mod}vh)))`,
-                left: `clamp(1vw, calc(-10% + calc(${item.i} * 1.4vw * ${item.e})),90vw)`,
+                left: `clamp(1vw, calc(-10% + calc(${item.i} * 1.4vw * ${item.e})), calc(90vw - 40px))`,
                 backgroundColor: `transparent`,
                 color: `${item.color}`,
                 ['--i' as string]: `${item.i}`,
@@ -2665,7 +2704,7 @@ const ItemComponent = forwardRef<
                 ['--border' as string]: border,
                 borderWidth: border,
                 position: 'absolute',
-                top: `clamp(100px, calc(-5vh + calc(1.2vh * ${item.e} * ${
+                top: `clamp(10px, calc(-5vh + calc(1.2vh * ${item.e} * ${
                   item.e / 1.3
                 })), calc(80vh - 50px - ${item.size / 1.3}vh))`,
                 left: `clamp(1vw, calc(-10vw + ${item.i} * 1.3vw * ${item.e}), calc(95vw - ${item.size}vw))`,

@@ -340,11 +340,6 @@ h6 {
   font-weight: 400;
 }
 
-h1 {
-  font-size: clamp(var(--title-XXL), 23vw, var(--title-XXXL));
-  letter-spacing: calc(var(--letter-spacing) * -1);
-  font-family: var(--main-title-family);
-}
 .hero h1,
 .hero p {
   -webkit-animation: fadeIn 1s forwards;
@@ -359,6 +354,11 @@ h1 {
   margin-left: auto;
   margin-right: auto;
   line-height: 0.94;
+  text-align: center;
+  margin-top: 2rem;
+  font-size: clamp(var(--title-XXL), 23vw, var(--title-XXXL));
+  letter-spacing: calc(var(--letter-spacing) * -1);
+  font-family: var(--main-title-family);
 }
 /* [data-attribute="text"] {
 } */
@@ -516,7 +516,7 @@ button.restore {
   /* min-width: max-content; */
   /* inline-size: min-content; */
   width: auto;
-  border: 1px solid var(--color-primary-7);
+  border: 1px solid var(--color-primary-6);
   padding: 0.6em 5%;
   font-size: 1em;
   font-weight: 400;

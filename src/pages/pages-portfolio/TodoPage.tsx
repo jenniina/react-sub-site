@@ -57,7 +57,6 @@ export default function TodoPage({ type }: { type: string }) {
           <section className="card">
             <div>
               <div className="flex column gap">
-                <h2>{t('TodoApp')}</h2>
                 <TodoApp />
               </div>
             </div>

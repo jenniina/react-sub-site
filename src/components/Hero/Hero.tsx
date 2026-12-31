@@ -44,6 +44,7 @@ export default function Hero({
   heading,
   address,
   text,
+  description,
   reset,
   instructions,
   pathname,
@@ -51,6 +52,7 @@ export default function Hero({
   heading: string
   address: string
   text: string
+  description: string
   reset?: string
   instructions?: string
   pathname: string
@@ -71,6 +73,7 @@ export default function Hero({
   const itemsVisibleRef = useRef(itemsVisible)
   const [theHeading, setTheHeading] = useState(heading)
   const [theText, setTheText] = useState(text)
+  const [theDescription, setTheDescription] = useState(description)
 
   // remove the last trailing / then get the last part of the pathname:
   const page = useMemo(() => {
@@ -90,7 +93,7 @@ export default function Hero({
         setCurrentPage(page)
         setTheHeading(heading)
         setTheText(text)
-
+        setTheDescription(description)
         // Ensure the DOM has applied the new location/copy before we fade in.
         requestAnimationFrame(() => {
           setItemsVisible(true)
@@ -102,15 +105,16 @@ export default function Hero({
         clearTimeout(timer)
       }
     }
-  }, [page, currentPage, heading, text])
+  }, [page, currentPage, heading, text, description])
 
   // Update heading and text when language changes (on same page)
   useEffect(() => {
     if (page === currentPage) {
       setTheHeading(heading)
       setTheText(text)
+      setTheDescription(description)
     }
-  }, [heading, text, page, currentPage])
+  }, [heading, text, description, page, currentPage])
 
   const resetButton = useRef() as RefObject<HTMLButtonElement>
   const ulRef = useRef<HTMLUListElement>(null)
@@ -249,25 +253,28 @@ export default function Hero({
 
   // Convert a CSS variable (including calc, vh, vw, etc.) to pixels in a
   // client-only, SSR-safe way. Returns 0 during server-side rendering.
-  const cssVarToPx = useCallback((varName: string, contextEl?: Element | null) => {
-    // Guard for SSR: window/document are not available on the server
-    if (typeof window === 'undefined' || typeof document === 'undefined')
-      return 0
+  const cssVarToPx = useCallback(
+    (varName: string, contextEl?: Element | null) => {
+      // Guard for SSR: window/document are not available on the server
+      if (typeof window === 'undefined' || typeof document === 'undefined')
+        return 0
 
-    const el = contextEl ?? document.documentElement
-    const val = window.getComputedStyle(el).getPropertyValue(varName).trim()
-    if (!val) return 0
-    if (val.endsWith('px')) return parseFloat(val)
+      const el = contextEl ?? document.documentElement
+      const val = window.getComputedStyle(el).getPropertyValue(varName).trim()
+      if (!val) return 0
+      if (val.endsWith('px')) return parseFloat(val)
 
-    const tmp = document.createElement('div')
-    tmp.style.position = 'absolute'
-    tmp.style.visibility = 'hidden'
-    tmp.style.top = val // could be 'calc(...)' or 'var(--...)'
-    document.body.appendChild(tmp)
-    const px = parseFloat(window.getComputedStyle(tmp).top) || 0
-    document.body.removeChild(tmp)
-    return px
-  }, [])
+      const tmp = document.createElement('div')
+      tmp.style.position = 'absolute'
+      tmp.style.visibility = 'hidden'
+      tmp.style.top = val // could be 'calc(...)' or 'var(--...)'
+      document.body.appendChild(tmp)
+      const px = parseFloat(window.getComputedStyle(tmp).top) || 0
+      document.body.removeChild(tmp)
+      return px
+    },
+    []
+  )
 
   const getDirectionDelta = (direction: number, step: number, jump: number) => {
     // Convert a random direction index into x/y movement amounts.
@@ -960,14 +967,17 @@ export default function Hero({
         ${touchDevice ? styles.touch : ''} 
         hero fullwidth ${styles.hero} ${styles[address]} ${headerVisible ? styles['header-visible'] : styles['header-hidden']}`}
     >
-      {/* Always render heading and text for SSR, then on client */}
-      <h1>
-        <span data-text={theHeading}>{theHeading}</span>
-      </h1>
-      <p>{theText}</p>
-      <span id="description" className="scr">
-        {t('HeroSection')}: {t('InteractiveElements')}
-      </span>
+      <div className={styles.intro}>
+        {/* Always render heading and text for SSR, then on client */}
+        <h1>
+          <span data-text={theHeading}>{theHeading}</span>
+        </h1>
+        <p>{theText}</p>
+        <p>{theDescription}</p>
+        <span id="description" className="scr">
+          {t('HeroSection')}: {t('InteractiveElements')}
+        </span>
+      </div>
 
       <svg style={{ position: 'absolute', width: 0, height: 0 }}>
         <defs>
@@ -994,30 +1004,32 @@ export default function Hero({
         </defs>
       </svg>
 
-      <ItemComponent
-        ref={ulRef}
-        array={values}
-        movementOffsets={movementOffsets}
-        eyeRotations={eyeRotations}
-        exitingItemIds={exitingItemIds}
-        activeTouchItemIds={activeTouchItemIds}
-        location={currentPage}
-        resetVersion={resetVersion}
-        windowWidth={windowWidth}
-        windowHeight={windowHeight}
-        spanArray={spanArray}
-        divArrayJewel1={divArrayJewel1}
-        divArrayJewel2={divArrayJewel2}
-        movingItem={movingItem}
-        removeItem={removeItem}
-        escapeFunction={escapeFunction}
-        windowObj={windowObj}
-        itemsVisible={itemsVisible}
-        prefersReducedMotion={prefersReducedMotion}
-        lightTheme={lightTheme}
-        registerHeroItem={registerHeroItem}
-        registerEyeInner={registerEyeInner}
-      />
+      <div className={styles.itemsPanel}>
+        <ItemComponent
+          ref={ulRef}
+          array={values}
+          movementOffsets={movementOffsets}
+          eyeRotations={eyeRotations}
+          exitingItemIds={exitingItemIds}
+          activeTouchItemIds={activeTouchItemIds}
+          location={currentPage}
+          resetVersion={resetVersion}
+          windowWidth={windowWidth}
+          windowHeight={windowHeight}
+          spanArray={spanArray}
+          divArrayJewel1={divArrayJewel1}
+          divArrayJewel2={divArrayJewel2}
+          movingItem={movingItem}
+          removeItem={removeItem}
+          escapeFunction={escapeFunction}
+          windowObj={windowObj}
+          itemsVisible={itemsVisible}
+          prefersReducedMotion={prefersReducedMotion}
+          lightTheme={lightTheme}
+          registerHeroItem={registerHeroItem}
+          registerEyeInner={registerEyeInner}
+        />
+      </div>
 
       <div className={styles.bottom}>
         <button
