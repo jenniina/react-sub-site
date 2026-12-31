@@ -13,7 +13,7 @@ type PortfolioNamedIcon = { kind: 'icon' } & ConcreteIconProps
 
 export type PortfolioIconSpec =
   | PortfolioNamedIcon
-  | { kind: 'memory'; size: string | number }
+  | { kind: 'memory'; size: number }
   | { kind: 'blob'; size: string | number }
 
 export interface PortfolioItemDef {
@@ -24,6 +24,19 @@ export interface PortfolioItemDef {
   icon: PortfolioIconSpec
   description: (t: (key: TranslationKey) => string) => React.ReactNode
   listClassName?: string
+  preview?: string
+  alt?: (t: (key: TranslationKey) => string) => React.ReactNode
+}
+
+const portfolioPreviewAssets = import.meta.glob<string>(
+  '../assets/**/*.{avif,gif,jpeg,jpg,png,svg,webp}',
+  { eager: true, import: 'default', query: '?url' }
+)
+
+export function getPortfolioPreviewUrl(preview?: string) {
+  if (!preview) return undefined
+  if (preview.startsWith('/') || /^https?:\/\//i.test(preview)) return preview
+  return portfolioPreviewAssets[preview]
 }
 
 function renderNamedIcon(iconProps: ConcreteIconProps) {
@@ -31,9 +44,10 @@ function renderNamedIcon(iconProps: ConcreteIconProps) {
 }
 
 export function renderPortfolioIcon(icon: PortfolioIconSpec) {
-  if (icon.kind === 'memory') return <MemorySVG size={String(icon.size)} />
+  if (icon.kind === 'memory') return <MemorySVG size={icon.size} />
   if (icon.kind === 'blob') return <BlobSVG size={String(icon.size)} />
-  const { kind: _kind, ...iconProps } = icon
+  const { kind, ...iconProps } = icon
+  void kind
   return renderNamedIcon(iconProps)
 }
 
@@ -64,6 +78,8 @@ export const portfolioItems: PortfolioItemDef[] = [
     navLabel: { kind: 't', key: 'ColorAccessibility' },
     description: (t) =>
       `${t('WCAGTool')}. ${t('TestColorCombinations')} - ${t('AtAGlance')}.`,
+    preview: '../assets/Preview_colors1.png',
+    alt: (t) => `${t('Preview')}: ${t('ColorAccessibility')}`,
   },
   {
     id: 'jokes',
@@ -75,6 +91,8 @@ export const portfolioItems: PortfolioItemDef[] = [
       `${t('JokeAppWithCustomizableOptions')}. ${t('UsesSeveralAPIs')}. ${firstToUpperCase(
         t('SubmitAJoke').toLowerCase()
       )}. ${t('SeeLocalJokes')}. ${t('SaveJokes')}.`,
+    preview: '../assets/Preview_jokes1.png',
+    alt: (t) => `${t('Preview')}: ${t('TheComediansCompanion')}`,
   },
   {
     id: 'blob',
@@ -84,6 +102,8 @@ export const portfolioItems: PortfolioItemDef[] = [
     navLabel: { kind: 't', key: 'Blob' },
     description: (t) =>
       `${t('BlobAppSlogan')}. ${t('BlobAppIntro')} ${t('SupportsLayers')}. ${t('SaveOrDownloadArt')}.`,
+    preview: '../assets/bubbly-fish.png',
+    alt: (t) => `${t('Preview')}: ${t('BlobArtApp')}`,
   },
   {
     id: 'composer',
@@ -93,6 +113,7 @@ export const portfolioItems: PortfolioItemDef[] = [
     navLabel: { kind: 't', key: 'ComposerOlliSanta' },
     description: (t) => `${t('ComposerIntro1')}`,
   },
+  /* Temporarily hide the hair salon project from the portfolio.
   {
     id: 'salon',
     url: '/portfolio/salon',
@@ -101,6 +122,7 @@ export const portfolioItems: PortfolioItemDef[] = [
     navLabel: { kind: 't', key: 'HairSalon' },
     description: (t) => `${t('Website')}: Parturi Kampaamo Hannastiina`,
   },
+  */
   {
     id: 'media',
     url: '/portfolio/media',

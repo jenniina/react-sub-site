@@ -44,6 +44,35 @@
 .portfolio .list li > * {
   max-width: clamp(100px, 20em, 100%);
 }
+.previewButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.previewButton:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.previewButton img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.previewModal {
+  width: min(96vw, 1280px);
+  max-width: 1280px;
+}
+.previewModal img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(96vh - 4.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
 .portfolio .list li a span {
   border-radius: 0 0 0.5em 0.5em;
   padding-bottom: 0.3em;
@@ -438,6 +467,22 @@
   .featured > ul.list li {
     flex: 0 0 46%;
   }
+  ul.list.showcase li {
+    flex: 1 0 100%;
+    flex-flow: row wrap;
+    gap: 0.4em;
+  }
+  ul.list.showcase li > * {
+    padding: 0.6em;
+  }
+  ul.list.showcase li figure img {
+    max-width: 100%;
+  }
+  ul.list.showcase li figcaption {
+    text-align: left;
+    margin-top: 0.3em;
+    font-size: 0.9em;
+  }
 } /*END media*/
 
 @media (min-width: 800px) {
@@ -459,5 +504,10 @@
   .list a > span {
     font-family: var(--title-family);
     font-size: clamp(var(--title-M), 4vw, var(--title-L));
+  }
+}
+@media (min-width: 1200px) {
+  ul.list.showcase li {
+    flex: 0 1 48%;
   }
 }

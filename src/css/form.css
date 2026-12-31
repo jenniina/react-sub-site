@@ -1,5 +1,5 @@
 .select-container .container {
-  background: linear-gradient(4deg, var(--color-primary-4) 0%, var(--color-primary-1) 100%);
+  background: linear-gradient(2deg, var(--color-primary-3) 0%, var(--color-primary-1) 100%);
 }
 
 fieldset {
@@ -93,7 +93,7 @@ textarea {
 textarea,
   input.bg /*give className of 'bg' to any inputs that need a background */ {
   background-color: var(--color-primary-1);
-  background: linear-gradient(4deg, var(--color-primary-4) 0%, var(--color-primary-1) 100%);
+  background: linear-gradient(2deg, var(--color-primary-4) 0%, var(--color-primary-1) 100%);
   border-bottom: solid 0.1em var(--color-primary-6);
 }
 
@@ -124,7 +124,7 @@ nav .input-wrap {
   -moz-transform-origin: bottom;
   transform-origin: bottom;
   background-color: var(--color-primary-1);
-  background: linear-gradient(4deg, var(--color-primary-7) 0%, var(--color-primary-4) 0%, var(--color-primary-2) 100%);
+  background: linear-gradient(2deg, var(--color-primary-3) 0%, var(--color-primary-1) 100%);
   pointer-events: none;
   border-radius: var(--radius-small);
   border-bottom: solid 0.1em var(--color-primary-6);
@@ -222,8 +222,8 @@ input[type='color' i] {
 input[type='checkbox' i] {
   --offset: 4px;
   position: relative;
-  width: 1em;
-  height: 1em;
+  width: 1.1em;
+  height: 1.1em;
   cursor: pointer;
   border-radius: 4px;
   align-self: center;
@@ -235,6 +235,7 @@ input[type='checkbox' i] {
   transition-property: outline-color, outline-width, outline-offset;
   transition-timing-function: ease-in-out;
   transition-duration: 300ms;
+  font-size: 1.1em;
 }
 .radio-checkbox {
   position: relative;
@@ -243,7 +244,7 @@ input[type='checkbox' i] {
 input[type='checkbox' i]:checked,
 input[type='checkbox' i]:hover,
 input[type='checkbox' i]:focus-visible {
-  accent-color: var(--color-primary-11);
+  accent-color: var(--color-primary-13);
   outline-color: currentColor;
   outline-style: solid;
   outline-width: 0.4em;
@@ -300,12 +301,13 @@ input[type='checkbox' i]:focus-visible {
 .radio-span:has(input[type='radio' i]:checked)::after {
   content: '';
   position: absolute;
-  top: calc(15%);
-  left: calc(15%);
-  width: 70%;
-  height: 70%;
+  top: calc(13%);
+  left: calc(13%);
+  width: 74%;
+  height: 74%;
   border-radius: 50%;
-  background-color: var(--color-primary-11);
+  background-color: var(--color-primary-16);
+  border: solid 0.1em var(--color-primary-1);
   pointer-events: none;
   z-index: 2;
 }

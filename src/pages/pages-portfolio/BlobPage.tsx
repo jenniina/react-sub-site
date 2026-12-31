@@ -71,7 +71,8 @@ export default function BlobPage({ type }: { type: string }) {
                   }}
                 >
                   <p className="medium">
-                    {t('AWebAppForCreatingAbstractBlobBasedArtwork')}
+                    {t('OrganicArtworkTool')}. {t('BlobAppIntro')}{' '}
+                    {t('SupportsLayers')}. {t('SaveOrDownloadArt')}.
                   </p>
                   <p className="flex column gap">
                     {t('BlobArtApp')}:

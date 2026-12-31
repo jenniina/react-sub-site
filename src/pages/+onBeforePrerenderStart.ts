@@ -14,7 +14,7 @@ function onBeforePrerenderStart() {
     '/portfolio/form',
     '/portfolio/jokes',
     '/portfolio/quiz',
-    '/portfolio/salon',
+    // '/portfolio/salon',
     '/portfolio/composer',
     '/portfolio/colors',
     '/portfolio/media',

@@ -27,7 +27,7 @@ import ComposerPageSync from '../../pages/pages-portfolio/ComposerPage'
 import CustomSelectPageSync from '../../pages/pages-portfolio/CustomSelectPage'
 import DragAndDropPageSync from '../../pages/pages-portfolio/DragAndDropPage'
 import FormPageSync from '../../pages/pages-portfolio/FormPage'
-import HairSalonPageSync from '../../pages/pages-portfolio/HairSalonPage'
+// import HairSalonPageSync from '../../pages/pages-portfolio/HairSalonPage'
 import TodoPageSync from '../../pages/pages-portfolio/TodoPage'
 import StorePageSync from '../../pages/StorePage'
 import CartPageSync from '../../pages/CartPage'
@@ -129,6 +129,7 @@ const MainWrapper = () => {
         address={heroProps.address}
         heading={heroProps.heading}
         text={heroProps.text}
+        description={heroProps.description ?? ''}
         instructions={heroProps.instructions ?? t('TryTappingTheShapes')}
         pathname={location.pathname}
       />
@@ -180,9 +181,15 @@ const MainWrapper = () => {
             />
             <Route path="/portfolio/quiz/results" element={<QuizFinished />} />
           </Route>
+          {/* Temporarily disable the hair salon portfolio page.
           <Route
             path="/portfolio/salon"
             element={<HairSalonPageSync type="page subpage" />}
+          />
+          */}
+          <Route
+            path="/portfolio/salon"
+            element={<Navigate to="/portfolio" replace />}
           />
           <Route
             path="/portfolio/composer"
