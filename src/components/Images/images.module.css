@@ -28,7 +28,7 @@
   --width: 14em;
   --gap: 1em;
   --radius: 8px;
-  margin-top: 2em;
+  margin-top: -2em;
 }
 .image-container {
   column-count: 1;

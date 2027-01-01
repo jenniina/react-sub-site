@@ -14,9 +14,9 @@ export default function ComposerPage({ type }: { type: string }) {
         description={`${t('WCAGTool')} - ${t('TestColorCombinations')}`}
         canonicalUrl="https://react.jenniina.fi/portfolio/colors"
       />
-      <div className={`${styles['color-page']} ${type}`}>
+      <div className={`${styles['color-page']} ${type} colors`}>
         <div className="inner-wrap">
-          <section className="card mt5">
+          <section className="card">
             <div>
               <div className="medium flex column left gap">
                 <p className="center max-content margin0auto">

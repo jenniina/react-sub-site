@@ -62,7 +62,7 @@ export default function About({ type }: { type: string }) {
     <>
       <SEO
         title={`${t('About')} | React, Node.js, Express, MongoDB`}
-        description={`react.jenniina.fi | ${t('AboutThisSite')}`}
+        description={`react.jenniina.fi | ${t('WelcomeToACollectionOfWebApps')}`}
         canonicalUrl={'https://react.jenniina.fi/about'}
       />
       <div className={`about ${type} ${lightTheme ? styles.light : ''}`}>
@@ -70,7 +70,11 @@ export default function About({ type }: { type: string }) {
           <section className={`card ${styles.section}`}>
             <div>
               <div className="wide">
-                <p>{t('AboutThisSite')}</p>
+                <p>
+                  {t('WelcomeToACollectionOfWebApps')}{' '}
+                  {t('IEnjoyCombiningVisualDesignWithProgramming')}{' '}
+                  {t('YouCanFindMoreOfMyVisualDesignWorkOnMyMainWebsite')}:{' '}
+                </p>
                 <p>
                   <a href="https://jenniina.fi">{t('MainSite')}</a>
                 </p>

@@ -24,7 +24,7 @@ export default function Home({
     <>
       <SEO
         title={`${t('Welcome')} ${t('ToTheReactSiteOfJenniinaFi')} | Jenniina Laine`}
-        description={`${t('Welcome')} | ${t('AboutThisSite')}`}
+        description={`${t('Welcome')} | ${t('WelcomeToACollectionOfWebApps')}`}
         canonicalUrl={'https://react.jenniina.fi/'}
       />
       <div className={`welcome ${type} ${lightTheme ? styles.light : ''}`}>

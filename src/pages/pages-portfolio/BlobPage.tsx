@@ -1,8 +1,21 @@
 import '../../css/blob.css'
-import { CSSProperties } from 'react'
 import { useLanguageContext } from '../../contexts/LanguageContext'
 import SEO from '../../components/SEO/SEO'
-import useWindowSize from '../../hooks/useWindowSize'
+
+import blobBirb from '../../assets/blob-birb.png'
+import blobDog from '../../assets/blob-dog.png'
+import blobFish from '../../assets/blob-fish.png'
+import bubblyFish from '../../assets/bubbly-fish.png'
+import face from '../../assets/face.png'
+import { useModal } from '../../hooks/useModal'
+
+const sampleArtwork = [
+  { src: bubblyFish, caption: 'BubblesAndFish' },
+  { src: face, caption: 'Face' },
+  { src: blobDog, caption: 'Dog' },
+  { src: blobFish, caption: 'SwimmingFish' },
+  { src: blobBirb, caption: 'FlyingBird' },
+] as const
 
 const BLOB_MIGRATION_PREFIX = '__blob_art_migration__:'
 const BLOB_STORAGE_KEY_PATTERN =
@@ -32,18 +45,7 @@ const buildBlobMigrationWindowName = () => {
 
 export default function BlobPage({ type }: { type: string }) {
   const { t } = useLanguageContext()
-
-  const { windowWidth } = useWindowSize()
-
-  const breakpoint = 500
-
-  const blobStyle: CSSProperties = {
-    width: '100%',
-    height: 'auto',
-    maxWidth: '100%',
-    display: 'block',
-    margin: '1em auto',
-  }
+  const { show } = useModal()
 
   const handleStandaloneLinkClick = () => {
     if (typeof window === 'undefined') return
@@ -71,11 +73,12 @@ export default function BlobPage({ type }: { type: string }) {
                   }}
                 >
                   <p className="medium">
-                    {t('OrganicArtworkTool')}. {t('BlobAppIntro')}{' '}
-                    {t('SupportsLayers')}. {t('SaveOrDownloadArt')}.
+                    {t('OrganicArtworkTool')}.{' '}
+                    {t('BlobArtStudioDescription')}{' '}
                   </p>
+                  <p>{t('BlobAppIntro')}</p>
                   <p className="flex column gap">
-                    {t('BlobArtApp')}:
+                    {t('BlobArtStudio')}:
                     <big>
                       <a
                         href="https://blobs.jenniina.fi"
@@ -85,6 +88,38 @@ export default function BlobPage({ type }: { type: string }) {
                       </a>
                     </big>
                   </p>
+                  <ul
+                    className="blob-artwork-gallery"
+                    aria-label={t('SeeSampleArtworkCreatedWithTheApp')}
+                  >
+                    {sampleArtwork.map(({ src, caption }) => (
+                      <li key={caption}>
+                        <figure>
+                          <button
+                            type="button"
+                            className="blob-artwork-button"
+                            aria-label={`${t('ClickToOpenLargeImage')}: ${t(caption)}`}
+                            onClick={() =>
+                              show({
+                                title: t(caption),
+                                className: 'blob-artwork-modal',
+                                children: (
+                                  <img
+                                    src={src}
+                                    alt={t(caption)}
+                                    loading="lazy"
+                                  />
+                                ),
+                              })
+                            }
+                          >
+                            <img src={src} alt={t(caption)} loading="lazy" />
+                            <figcaption>{t(caption)}</figcaption>{' '}
+                          </button>
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
                   <p>
                     <a href="https://github.com/jenniina/blob-art">
                       GitHub &raquo;
