@@ -14,15 +14,17 @@ export interface HeroProps {
 const heroConfig: Record<string, (language: ELanguages) => HeroProps> = {
   '/': (language) => ({
     heading: t.Welcome[language],
-    text: t.ToTheReactSiteOfJenniinaFi[language],
+    text: t.ExploreACollectionOfToolsGamesWebsitesAndCreativeExperiments[
+      language
+    ],
     description: '',
     address: '',
     language,
   }),
   '/portfolio': (language) => ({
     heading: t.Portfolio[language],
-    text: 'ReactJS',
-    description: '',
+    text: t.WelcomeToACollectionOfWebApps[language],
+    description: 'React, Node.js, Express, MongoDB, MySQL, Sequelize',
     address: 'portfolio',
     language,
     instructions: t.TryDraggingTheBlobs[language],
@@ -38,19 +40,13 @@ const heroConfig: Record<string, (language: ELanguages) => HeroProps> = {
   */
   '/portfolio/composer': (language) => ({
     heading: t.ComposerOlliSanta[language],
-    text: 'React, Node.js, Express, MongoDB',
-    description: t.ComposerIntro1[language],
+    text: t.ConductorDescription[language],
+    description: 'React, Node.js, Express, MongoDB',
     address: 'composer',
     language,
   }),
-  // '/portfolio/graphql': (language) => ({
-  //   heading: 'GraphQL',
-  //   text: t.GraphQLSite[language],
-  //   address: 'graphql',
-  //   language,
-  // }),
   '/portfolio/blob': (language) => ({
-    heading: t.Blobs[language],
+    heading: t.BlobArtStudio[language],
     text: `${t.BlobAppSlogan[language]}.`,
     description: `${t.AWebAppForCreatingAbstractBlobBasedArtwork[language]} ${t.TryDraggingTheBlobs[language]}.`,
     address: 'blob',
@@ -58,38 +54,38 @@ const heroConfig: Record<string, (language: ELanguages) => HeroProps> = {
     instructions: t.TryDraggingTheBlobs[language],
   }),
   '/portfolio/draganddrop': (language) => ({
-    heading: t.DragAndDrop[language],
-    text: '',
+    heading: t.InteractiveSortingBoard[language],
+    text: t.InteractiveSortingBoardDescription[language],
     description: t.SortTheColorsToADifferentContainerOr[language],
     address: 'draganddrop',
     language,
     instructions: t.TryDraggingThePagesOverAnother[language],
   }),
   '/portfolio/todo': (language) => ({
-    heading: t.TodoApp[language],
+    heading: t.TaskPlanner[language],
     text: t.GetOrganizedOneTaskAtATime[language],
-    description: t.GetOrganizedOneTaskAtATime[language],
+    description: t.TodoDescription[language],
     address: 'todo',
     language,
   }),
   '/portfolio/select': (language) => ({
-    heading: t.CustomSelect[language],
-    text: t.SingleSelectOrMultipleSelect[language],
-    description: '',
+    heading: t.AccessibleSelectionMenus[language],
+    text: t.AccessibleSelectionMenusDescription[language],
+    description: t.SingleSelectOrMultipleSelect[language],
     address: 'select',
     language,
   }),
   '/portfolio/form': (language) => ({
-    heading: t.MultistepForm[language],
+    heading: t.StepByStepContactForm[language],
     text: t.MultiStep[language],
-    description: '',
+    description: t.MultiStepContactFormDescription[language],
     address: 'form',
     language,
   }),
   '/portfolio/jokes': (language) => ({
     heading: t.TheComediansCompanion[language],
     text: t.AJokeGeneratorForTheComicallyInclined[language],
-    description: '',
+    description: t.JokesDescription[language],
     address: 'jokes',
     language,
     reset: t.Reset[language],
@@ -98,15 +94,15 @@ const heroConfig: Record<string, (language: ELanguages) => HeroProps> = {
   '/portfolio/quiz': (language) => ({
     heading: t.QuizApp[language],
     text: t.TestYourKnowledge[language],
-    description: '',
+    description: t.ChallengeYourself[language],
     address: 'quiz',
     language,
     instructions: t.TryTappingTheShapes[language],
   }),
   '/portfolio/colors': (language) => ({
     heading: 'Contrast at a Glance',
-    text: t.WCAGTool[language],
-    description: t.TestColorCombinations[language],
+    text: t.TestColorCombinations[language],
+    description: t.ColorPaletteToolDescription[language],
     address: 'colors',
     language,
     instructions: t.TryDraggingTheOrbs[language],
@@ -114,13 +110,13 @@ const heroConfig: Record<string, (language: ELanguages) => HeroProps> = {
   '/portfolio/memory': (language) => ({
     heading: t.MemoryGame[language],
     text: t.MemoryGameIntro[language],
-    description: '',
+    description: t.MemoryGameDescription[language],
     address: 'memory',
     language,
   }),
   '/portfolio/media': (language) => ({
-    heading: t.Media[language],
-    text: t.MediaWithQuotesOrPoems[language],
+    heading: t.ImagesQuotesAndPoetry[language],
+    text: t.MediaDescription[language],
     description:
       t.TheWordCloudIsFormedFromTheDifferentCategoriesAvailableInTheQuotesAPI[
         language

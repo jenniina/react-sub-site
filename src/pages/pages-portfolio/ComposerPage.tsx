@@ -20,8 +20,7 @@ export default function ComposerPage({ type }: { type: string }) {
             <div>
               <div className="medium flex column left gap mb3">
                 <p className="left">
-                  {t('ReactWebsite')}. {t('ComposerIntro1')}{' '}
-                  {t('ComposerIntro2')}
+                  {t('ComposerIntro1')} {t('ComposerIntro2')}
                 </p>
 
                 <Accordion

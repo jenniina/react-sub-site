@@ -446,12 +446,28 @@ button.horizontal-scroll:focus-visible {
   padding: 0 var(--page-padding);
   margin: 0 auto;
 }
+.page.colors {
+  margin-top: 7em;
+}
+
 .page > .inner-wrap {
   display: flex;
   flex-flow: row wrap;
   gap: calc(var(--margin)) 2%;
   justify-content: center;
-  margin: 2em auto 0;
+  margin: 4em auto 0;
+}
+.page.blob > .inner-wrap {
+  margin-top: 2em;
+}
+.page.media > .inner-wrap {
+  margin-top: 9em;
+}
+.page.draganddrop > .inner-wrap {
+  margin-top: 7em;
+}
+.page.select > .inner-wrap {
+  margin-top: 5em;
 }
 .page > .inner-wrap > * {
   flex: 1 1 calc(100vw - calc(var(--page-padding) * 2) - var(--scrollbar_width));

@@ -24,8 +24,8 @@ export interface PortfolioItemDef {
   icon: PortfolioIconSpec
   description: (t: (key: TranslationKey) => string) => React.ReactNode
   listClassName?: string
-  preview?: string
-  alt?: (t: (key: TranslationKey) => string) => React.ReactNode
+  preview: string
+  alt: (t: (key: TranslationKey) => string) => React.ReactNode
 }
 
 const portfolioPreviewAssets = import.meta.glob<string>(
@@ -77,9 +77,10 @@ export const portfolioItems: PortfolioItemDef[] = [
     title: { kind: 't', key: 'ColorAccessibility' },
     navLabel: { kind: 't', key: 'ColorAccessibility' },
     description: (t) =>
-      `${t('WCAGTool')}. ${t('TestColorCombinations')} - ${t('AtAGlance')}.`,
+      `${t('TestColorCombinations')}. ${t('ColorPaletteToolDescription')}. ${t('TestColorCombinations')} - ${t('AtAGlance')}.`,
     preview: '../assets/Preview_colors1.png',
-    alt: (t) => `${t('Preview')}: ${t('ColorAccessibility')}`,
+    alt: (t) =>
+      `${t('Preview')}: ${t('WCAGTool')} (${t('ColorAccessibility')})`,
   },
   {
     id: 'jokes',
@@ -88,9 +89,9 @@ export const portfolioItems: PortfolioItemDef[] = [
     title: { kind: 't', key: 'TheComediansCompanion' },
     navLabel: { kind: 't', key: 'Jokes' },
     description: (t) =>
-      `${t('JokeAppWithCustomizableOptions')}. ${t('UsesSeveralAPIs')}. ${firstToUpperCase(
+      `${t('AJokeGeneratorForTheComicallyInclined')}. ${t('JokeAppWithCustomizableOptions')}. ${firstToUpperCase(
         t('SubmitAJoke').toLowerCase()
-      )}. ${t('SeeLocalJokes')}. ${t('SaveJokes')}.`,
+      )}. ${t('SeeLocalJokes')}. ${t('SaveJokes')}. ${t('JokesDescription')}`,
     preview: '../assets/Preview_jokes1.png',
     alt: (t) => `${t('Preview')}: ${t('TheComediansCompanion')}`,
   },
@@ -98,12 +99,12 @@ export const portfolioItems: PortfolioItemDef[] = [
     id: 'blob',
     url: '/portfolio/blob',
     icon: { kind: 'blob', size: 60 },
-    title: { kind: 't', key: 'BlobArtApp' },
+    title: { kind: 't', key: 'BlobArtStudio' },
     navLabel: { kind: 't', key: 'Blob' },
     description: (t) =>
-      `${t('BlobAppSlogan')}. ${t('BlobAppIntro')} ${t('SupportsLayers')}. ${t('SaveOrDownloadArt')}.`,
+      `${t('BlobAppSlogan')}. ${t('BlobAppIntro')} ${t('AWebAppForCreatingAbstractBlobBasedArtwork')} ${t('SaveOrDownloadArt')}.`,
     preview: '../assets/bubbly-fish.png',
-    alt: (t) => `${t('Preview')}: ${t('BlobArtApp')}`,
+    alt: (t) => `${t('Preview')}: ${t('BlobArtStudio')}`,
   },
   {
     id: 'composer',
@@ -111,7 +112,9 @@ export const portfolioItems: PortfolioItemDef[] = [
     icon: { kind: 'icon', lib: 'bs', name: 'BsMusicNoteBeamed' },
     title: { kind: 't', key: 'ComposerOlliSanta' },
     navLabel: { kind: 't', key: 'ComposerOlliSanta' },
-    description: (t) => `${t('ComposerIntro1')}`,
+    description: (t) => `${t('ConductorDescription')} ${t('ComposerIntro1')}`,
+    preview: '../assets/Preview_composer1.png',
+    alt: (t) => `${t('Preview')}: ${t('ComposerOlliSanta')}`,
   },
   /* Temporarily hide the hair salon project from the portfolio.
   {
@@ -127,21 +130,25 @@ export const portfolioItems: PortfolioItemDef[] = [
     id: 'media',
     url: '/portfolio/media',
     icon: { kind: 'icon', lib: 'io', name: 'IoMdImages' },
-    title: { kind: 't', key: 'Media' },
+    title: { kind: 't', key: 'ImagesQuotesAndPoetry' },
     navLabel: { kind: 't', key: 'Media' },
     description: (t) =>
-      `${t('MediaWithQuotesOrPoems')}. ${t('UsesThreeDifferentAPI')} (${t('AndMyOwn')}).`,
+      `${t('MediaDescription')} ${t('MediaWithQuotesOrPoems')}. ${t('TheWordCloudIsFormedFromTheDifferentCategoriesAvailableInTheQuotesAPI')}`,
+    preview: '../assets/Preview_media1.png',
+    alt: (t) => `${t('Preview')}: ${t('Media')}`,
   },
   {
     id: 'draganddrop',
     url: '/portfolio/draganddrop',
     icon: { kind: 'icon', lib: 'ri', name: 'RiDragDropLine' },
-    title: { kind: 't', key: 'DragAndDrop' },
+    title: { kind: 't', key: 'InteractiveSortingBoard' },
     navLabel: { kind: 't', key: 'DragAndDrop' },
     description: (t) =>
-      `${t('DragAndDropAppIntro')} ${t(
+      `${t('InteractiveSortingBoardDescription')} ${t('DragAndDropAppIntro')} ${t(
         'ColorTheDraggableCardsAndContainersAndSortThem'
       )}`,
+    preview: '../assets/Preview_dnd1.png',
+    alt: (t) => `${t('Preview')}: ${t('DragAndDrop')}`,
   },
   {
     id: 'memory',
@@ -149,7 +156,9 @@ export const portfolioItems: PortfolioItemDef[] = [
     icon: { kind: 'memory', size: 70 },
     title: { kind: 't', key: 'MemoryGame' },
     navLabel: { kind: 't', key: 'MemoryGame' },
-    description: (t) => t('MemoryGameIntro'),
+    description: (t) => `${t('MemoryGameIntro')} ${t('MemoryGameDescription')}`,
+    preview: '../assets/Preview_memory1.png',
+    alt: (t) => `${t('Preview')}: ${t('MemoryGame')}`,
   },
   {
     id: 'quiz',
@@ -157,40 +166,42 @@ export const portfolioItems: PortfolioItemDef[] = [
     icon: { kind: 'icon', lib: 'md', name: 'MdOutlineQuiz' },
     title: { kind: 't', key: 'QuizApp' },
     navLabel: { kind: 't', key: 'Quiz' },
-    description: (t) => t('QuizAppIntro'),
+    description: (t) => `${t('TestYourKnowledge')}. ${t('ChallengeYourself')}`,
+    preview: '../assets/Preview_quiz1.png',
+    alt: (t) => `${t('Preview')}: ${t('QuizApp')}`,
   },
   {
     id: 'select',
     url: '/portfolio/select',
     icon: { kind: 'icon', lib: 'bi', name: 'BiSelectMultiple' },
-    title: { kind: 't', key: 'CustomSelect' },
+    title: { kind: 't', key: 'AccessibleSelectionMenus' },
     navLabel: { kind: 't', key: 'CustomSelect' },
     description: (t) =>
-      `${t('CustomSelectIntro')} ${t('PleaseFillInTheSurvey')}`,
+      `${t('AccessibleSelectionMenusDescription')} ${t('CustomSelectIntro')} ${t('PleaseFillInTheSurvey')}`,
+    preview: '../assets/Preview_select1.png',
+    alt: (t) => `${t('Preview')}: ${t('CustomSelect')}`,
   },
   {
     id: 'form',
     url: '/portfolio/form',
     icon: { kind: 'icon', lib: 'ai', name: 'AiOutlineForm' },
-    title: { kind: 't', key: 'MultistepForm' },
+    title: { kind: 't', key: 'StepByStepContactForm' },
     navLabel: { kind: 't', key: 'MultistepForm' },
-    description: (t) => t('MultistepFormIntro'),
+    description: (t) =>
+      `${t('MultistepFormIntro')} ${t('MultiStepContactFormDescription')}`,
     listClassName: 'multistep',
+    preview: '../assets/Preview_form1.png',
+    alt: (t) => `${t('Preview')}: ${t('MultistepForm')}`,
   },
   {
     id: 'todo',
     url: '/portfolio/todo',
     icon: { kind: 'icon', lib: 'ri', name: 'RiTodoLine' },
-    title: { kind: 't', key: 'TodoApp' },
+    title: { kind: 't', key: 'TaskPlanner' },
     navLabel: { kind: 't', key: 'ToDo' },
-    description: (t) => t('TodoAppIntro'),
+    description: (t) =>
+      `${t('GetOrganizedOneTaskAtATime')} ${t('TodoDescription')}`,
+    preview: '../assets/Preview_todo1.png',
+    alt: (t) => `${t('Preview')}: ${t('TaskPlanner')}`,
   },
-  // {
-  //   id: 'graphql',
-  //   url: '/portfolio/graphql',
-  //   icon: { kind: 'icon', lib: 'gr', name: 'GrGraphQl' },
-  //   title: { kind: 'text', text: 'GraphQL' },
-  //   navLabel: { kind: 'text', text: 'GraphQL' },
-  //   description: (t) => t('GraphQLSite'),
-  // },
 ]
